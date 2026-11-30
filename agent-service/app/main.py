@@ -21,6 +21,7 @@ async def lifespan(app: FastAPI):
     from app.infra.database import check_database, close_database
     from app.infra.checkpointer import init_checkpointer, close_checkpointer
     from app.agents.insurance_advisor import init_insurance_agent
+    from app.rag import close_rag  # 导入模块就会初始化
 
     try:
         # 1.检查业务数据库连接
@@ -33,6 +34,7 @@ async def lifespan(app: FastAPI):
         yield
     finally:
         logger.info("应用关闭中...")
+        close_rag()
         await close_database()
         await close_checkpointer()
 
